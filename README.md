@@ -6,6 +6,8 @@
 
 Service FastAPI de revue de plans (stubs CPU + Kind local) — pas une mesure de qualité modèle réelle.
 
+
+**Finding:** noisy stubs can fail business gates while extraction metrics still look fine.
 A drawing-analysis workflow is hard to hand over when its models, inputs, and checks live in one local script. This project separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container/Kubernetes packaging. It uses synthetic drawings and keeps every result `pending_review`.
 
 CPU stubs stand in for detection, OCR, and the vision-language model. An engineer can run the API and tests without downloading weights, then use the same interfaces with optional model clients. Full walkthrough: [`docs/DEMO.md`](docs/DEMO.md).
