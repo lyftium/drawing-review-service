@@ -4,17 +4,41 @@
 
 [Demo](docs/DEMO.md) · [Evidence](docs/evidence/README.md) · [Benchmark](BENCHMARK.md) · [Architecture](docs/architecture.md)
 
+## Abstract
+
+A drawing-analysis workflow is difficult to hand over when its models, inputs, and checks live in one local script. This repository separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kubernetes packaging. The public evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. The same harness with noisy stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still passes detection recall (0.9419 ≥ 0.9) and OCR character error rate (0.0233 ≤ 0.05), and fails business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). These figures test the harness. They are stub-backend results on synthetic pages.
+
 Service FastAPI de revue de plans (stubs CPU + Kind local) — pas une mesure de qualité modèle réelle.
 
+**Keywords:** drawing review, FastAPI, evaluation gates, synthetic drawings, OCR, object detection, Kubernetes (Kind)
 
-**Finding:** noisy stubs can fail business gates while extraction metrics still look fine.
-A drawing-analysis workflow is hard to hand over when its models, inputs, and checks live in one local script. This project separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container/Kubernetes packaging. It uses synthetic drawings and keeps every result `pending_review`.
+## 1. Method
 
-CPU stubs stand in for detection, OCR, and the vision-language model. An engineer can run the API and tests without downloading weights, then use the same interfaces with optional model clients. Full walkthrough: [`docs/DEMO.md`](docs/DEMO.md).
+The API accepts a multipart upload, validates input from magic bytes, and returns JSON or CSV. Responses use stable Pydantic schemas. The service exposes liveness, readiness, and metrics, and it keeps document content out of logs. Detector, OCR, and interpreter backends share one protocol. The default backends are deterministic CPU stubs (`stub-detector/1`, `stub-ocr/1`, `rules-interpreter/1`). Optional YOLO, Tesseract, and LLaVA-through-vLLM clients use the same interfaces. CI runs the stubs.
 
-## Example
+The harness generates 12 synthetic drawings with known labels (`drawing-review golden`). Images are produced locally and are not committed. Extraction metrics are detection precision, recall, and F1 at IoU 0.5, OCR character error rate, and field accuracy. Business metrics are defect precision, recall, and F1, drawing-verdict accuracy, and the false-alarm rate on clean drawings. The saved reports record these release thresholds: detection recall ≥ 0.9, OCR character error rate ≤ 0.05, business-defect recall ≥ 0.95, and clean-drawing false-alarm rate ≤ 0.1.
 
-Uploading the generated `syn-001.png` returns one page, 14 extracted regions, and two errors. Excerpt from the actual stub response:
+Both settings use dataset `c1cb983a34a79644`. The checked reports are stamped git `4770ecc04298`. Clean stubs use config `9fcfa453905c` (drop rate 0.0, jitter 0.0, character error rate 0.0). Noisy stubs use config `d862bbae80a8` (drop rate 0.05, jitter 4.0, character error rate 0.03). Saved reports: [`reports/eval-clean.md`](reports/eval-clean.md) and [`reports/eval-noisy.md`](reports/eval-noisy.md).
+
+```bash
+python -m venv .venv && . .venv/bin/activate
+make install
+make test
+make eval
+drawing-review golden --dir golden
+drawing-review eval --data golden --report reports/eval-clean.md
+DRW_STUB_CHAR_ERROR_RATE=0.03 DRW_STUB_DROP_RATE=0.05 DRW_STUB_JITTER_PX=4 \
+  drawing-review eval --data golden --report reports/eval-noisy.md
+```
+
+`make test` does not need the generated images. `make eval` creates them and writes `reports/eval.md`. To serve the stub API:
+
+```bash
+uvicorn --factory drawing_review.api:app_factory --port 8080
+curl -F file=@golden/images/syn-001.png localhost:8080/v1/analyze
+```
+
+Uploading generated `syn-001.png` returns one page, 14 regions, 2 errors, 0 warnings, and 14 items in `pending_review`. Excerpt of that stub response:
 
 ```json
 {
@@ -32,80 +56,34 @@ Uploading the generated `syn-001.png` returns one page, 14 extracted regions, an
 
 The full response also includes a byte-derived document id, findings, timings, and backend/config lineage. [Reproduce this request](docs/DEMO.md#requestresponse-example).
 
-## Prerequisites and quickstart
+Packaging is a non-root container, kustomize overlays, CI manifest checks, and a recorded local Kind deployment with an evaluation job and rollback. `make validate` renders and checks manifests. It does not apply them. Kind transcripts are indexed in [`docs/evidence/README.md`](docs/evidence/README.md).
 
-Python 3.11+ and `make`; a normal CPU environment is sufficient. Docker, `kubectl`, Kind, and `kubeconform` are only needed for the optional packaging checks.
+## 2. Results
 
-```bash
-python -m venv .venv && . .venv/bin/activate
-make install
-make test
-make eval
-```
+Figures below are copied from the two saved reports on the same 12 drawings.
 
-Expected: tests pass, 12 deterministic golden images are generated under `golden/images/`, and the evaluation report is written to `reports/eval.md`. `make test` does not need the generated images; `make eval` creates them before running the harness.
-
-To serve the API locally:
-
-```bash
-uvicorn --factory drawing_review.api:app_factory --port 8080
-curl -F file=@golden/images/syn-001.png localhost:8080/v1/analyze
-```
-
-## What I implemented
-
-- **API boundary:** multipart input validation, stable Pydantic response/error schemas, JSON and CSV results, liveness/readiness, metrics, and no document content in logs.
-- **Backend boundary:** detector, OCR, and interpreter protocols; deterministic stubs plus YOLO, Tesseract, and LLaVA-through-vLLM clients.
-- **Evaluation:** synthetic fixtures with known labels, extraction metrics, business-defect gates, and code/backend/config lineage.
-- **Packaging:** a non-root container, kustomize overlays, CI tests and manifest checks, and a recorded local Kind deployment with an evaluation job and rollback.
-
-Architecture details: [`docs/architecture.md`](docs/architecture.md). Model and data boundaries: [`docs/model-card.md`](docs/model-card.md) and [`docs/data-card.md`](docs/data-card.md).
-
-## Evaluation and recorded results
-
-Recognizing a symbol is not the same as judging a drawing. I therefore separate **extraction metrics** (detection precision/recall at IoU 0.5, OCR character error rate, field accuracy) from **business gates** (missed defects and false alarms).
-
-Running the documented noisy-stub settings on the 12-drawing synthetic set gives:
-
-| | clean stubs | noisy stubs |
+| Metric | Clean stubs | Noisy stubs |
 |---|---:|---:|
-| detection recall | 1.0 | 0.9419 |
+| Detection precision @ IoU 0.5 | 1.0 | 1.0 |
+| Detection recall @ IoU 0.5 | 1.0 | 0.9419 |
+| Detection F1 @ IoU 0.5 | 1.0 | 0.9701 |
+| Detection TP / FP / FN | 155 / 0 / 0 | 146 / 0 / 9 |
 | OCR character error rate | 0.0 | 0.0233 |
-| defect recall (business) | 1.0 | 0.8333 |
-| false alarms on clean drawings | 0.00 | 0.75 |
-| release gate | pass | **fail** |
+| Field accuracy | 1.0 | 0.7658 |
+| Business-defect precision / recall / F1 | 1.0 / 1.0 / 1.0 | 0.6667 / 0.8333 / 0.7407 |
+| Business-defect TP / FP / FN | 12 / 0 / 0 | 10 / 5 / 2 |
+| Drawing-verdict accuracy | 1.0 | 0.6667 |
+| Clean-drawing false-alarm rate | 0.0 | 0.75 |
+| Release gate | Pass | **Fail** |
 
-```bash
-drawing-review eval --data golden
-DRW_STUB_CHAR_ERROR_RATE=0.03 DRW_STUB_DROP_RATE=0.05 DRW_STUB_JITTER_PX=4 \
-  drawing-review eval --data golden
-```
+Noisy-stub gates, as recorded: detection recall 0.9419 passes (≥ 0.9); OCR character error rate 0.0233 passes (≤ 0.05); business-defect recall 0.8333 fails (≥ 0.95); clean-drawing false-alarm rate 0.75 fails (≤ 0.1). Clean stubs pass all four gates. A misread datum can raise a false alarm while detection precision stays at 1.0 (noisy detection FP = 0).
 
-These figures test the harness, not YOLO/OCR/LLaVA quality. A misread datum can produce a false alarm while detection still looks acceptable. [Benchmark method and saved reports](BENCHMARK.md).
+## 3. Limits
 
-## Design decisions
+The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
 
-1. **Contracts before models.** Typed inputs, outputs, and backend protocols let CI test the service with CPU stubs instead of silently depending on unavailable weights.
-2. **Quality gates include the review decision.** A backend can extract regions but still fail the business gate, so the service exposes both levels of evaluation.
-3. **Integration checks leave evidence.** Local Kind deployment, evaluation completion, and rollback transcripts live in [`docs/evidence/kind-apply/`](docs/evidence/kind-apply/); CI and image digests have separate records.
+## Availability
 
-## Container and local Kubernetes checks
+[Demo](docs/DEMO.md) · [Evidence](docs/evidence/README.md) · [Evaluation](docs/mlops.md) · [Rollback](docs/rollback.md) · [Observability](docs/observability.md) · [Release controls](checklists/release-approval.md) · [Model card](docs/model-card.md) · [Data card](docs/data-card.md)
 
-```bash
-make image
-docker run --rm -p 8080:8080 --read-only --tmpfs /tmp drawing-review:dev
-make kind-up && make deploy-kind
-make validate
-```
-
-`make validate` only renders and validates manifests. Actual Kind outcomes and their limits are indexed in [`docs/evidence/README.md`](docs/evidence/README.md).
-
-## Limitations
-
-The public evaluation has 12 synthetic drawings and stub backends. The optional real-model clients and GPU serving manifests are not exercised by CI, and no GPU-backed deployment or model-quality claim is recorded. Kind smoke tests show local integration, not production readiness. The gateway and external authentication shown in the architecture are proposed boundaries, not part of this API.
-
-## Documentation
-
-[Demo](docs/DEMO.md) · [Evidence](docs/evidence/README.md) · [Evaluation/MLOps](docs/mlops.md) · [Rollback](docs/rollback.md) · [Observability](docs/observability.md) · [Release controls](checklists/release-approval.md)
-
-[MIT license](LICENSE) — synthetic fixtures generated in this repository; upstream models remain subject to their own licenses.
+[MIT license](LICENSE). Synthetic fixtures are generated in this repository. Upstream model weights remain under their own licenses.
