@@ -6,7 +6,7 @@
 
 ## Abstract
 
-A drawing-analysis workflow is difficult to hand over when its models, inputs, and checks live in one local script. This repository separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kubernetes packaging. The public evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. The same harness with noisy stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still passes detection recall (0.9419 ≥ 0.9) and OCR character error rate (0.0233 ≤ 0.05), and fails business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). These figures test the harness. They are stub-backend results on synthetic pages.
+A drawing-analysis workflow is difficult to hand over when its models, inputs, and checks live in one local script. This repository separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kind packaging. The public evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. The same harness with noisy stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still passes detection recall (0.9419 ≥ 0.9) and OCR character error rate (0.0233 ≤ 0.05), and fails business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). The noisy release gate is Fail. These figures test the harness. They are stub-backend results on synthetic pages. This repository records no YOLO, Tesseract, or LLaVA quality number. Recorded cluster evidence is local Kind; OpenShift overlays are manifests and were not applied to a live cluster.
 
 Service FastAPI de revue de plans (stubs CPU + Kind local) — pas une mesure de qualité modèle réelle.
 
@@ -80,7 +80,7 @@ Noisy-stub gates, as recorded: detection recall 0.9419 passes (≥ 0.9); OCR cha
 
 ## 3. Limits
 
-The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
+The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). OpenShift overlays are manifests; they were not applied to a live cluster ([`docs/openshift.md`](docs/openshift.md), [`docs/kserve.md`](docs/kserve.md)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
 
 ## Availability
 
