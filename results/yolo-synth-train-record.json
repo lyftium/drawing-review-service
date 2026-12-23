@@ -1,0 +1,80 @@
+{
+  "kind": "yolo-synth-train",
+  "timestamp": "2026-12-23T02:28:37+00:00",
+  "protocol": {
+    "generator": "drawing_review.synth.generate.generate_set",
+    "classes": [
+      "fcf",
+      "dimension",
+      "datum",
+      "title_block",
+      "bom_row"
+    ],
+    "held_out": {
+      "name": "golden",
+      "seed": 7,
+      "n": 12,
+      "excluded_from_training": true
+    },
+    "train": {
+      "seed": 42,
+      "n": 64
+    },
+    "val_monitor": {
+      "seed": 43,
+      "n": 16,
+      "note": "Used only as the Ultralytics training monitor. Not the published score."
+    },
+    "model": {
+      "architecture": "yolov8n.yaml",
+      "pretrained": false,
+      "init": "random",
+      "note": "Architecture YAML only. Do not load yolov8n.pt or any other checkpoint."
+    },
+    "train_hparams": {
+      "epochs": 30,
+      "imgsz": 640,
+      "batch": 4,
+      "device": "cpu",
+      "seed": 42,
+      "workers": 2,
+      "patience": 30,
+      "amp": false,
+      "pretrained": false,
+      "mosaic": 0.0,
+      "fliplr": 0.0,
+      "flipud": 0.0,
+      "hsv_h": 0.0,
+      "hsv_s": 0.0,
+      "plots": false
+    },
+    "score": {
+      "split": "held_out",
+      "conf": 0.25,
+      "iou_match": 0.5,
+      "matching": "greedy one-to-one by IoU within the same class, same as evaluation.metrics.match_boxes",
+      "metrics": [
+        "detection_precision",
+        "detection_recall",
+        "detection_f1"
+      ],
+      "pass_rule": {
+        "metric": "extraction.detection.recall",
+        "min": 0.9,
+        "source": "src/drawing_review/evaluation/gates.yaml"
+      },
+      "note": "Detector-only score. OCR, field accuracy, and business gates are out of scope for this run."
+    },
+    "limits": [
+      "Synthetic drawings from this repository's generator, not real industrial sheets.",
+      "Not a production detector score.",
+      "CPU training from random initialization on generator labels.",
+      "A detection-gate fail is a valid published result."
+    ]
+  },
+  "weights": "runs/yolo-synth/best.pt",
+  "weights_sha256": "e4bfb763dbda2b24e1fd1c6016a8155e87bebbc08db2ce70ee9d19ca85290504",
+  "ultralytics_save_dir": "/agent/repos/drawing-review-service/runs/detect/runs/yolo-synth/ultralytics/train",
+  "held_out_scored": false,
+  "note": "Training monitor metrics are not the published held-out score."
+}

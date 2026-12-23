@@ -23,6 +23,7 @@
 - Schema: fields expected by the extractors + defect flags for business gates.
 - Labelling: deterministic fixtures preferred; any LLM-assisted labels must be human-checked before entering the gate set.
 - Split policy: hold out geometries / layouts so the same drawing family does not leak across train/eval when a fine-tune is involved (see LoRA recipe).
+- YOLO detector split, frozen in [`bench/yolo_protocol.yaml`](../bench/yolo_protocol.yaml): train seed 42 n=64, validation-monitor seed 43 n=16, held-out golden seed 7 n=12. The golden labels were excluded from training.
 
 ## Quality controls
 
