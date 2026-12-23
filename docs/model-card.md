@@ -34,6 +34,7 @@ Pin revisions in deploy config and record them in every `lineage` payload (`git_
 - Software tests (`pytest`) ≠ model quality ≠ business gates (`gates.yaml`).
 - Eval Job / CI records dataset hash + scores; release blocked on gate failure.
 - Public scores are on a **synthetic** golden set — not a claim about production drawings.
+- Stub reports measure the harness. The Tesseract recording in [`reports/eval-tesseract.md`](../reports/eval-tesseract.md) is OCR on stub-localized synthetic crops. It is not a YOLO or LLaVA score.
 
 ## Limitations and failure modes
 
