@@ -504,9 +504,7 @@ def render_markdown(report: dict) -> str:
     verdict = "PASSED" if report["gates"]["passed"] else "FAILED"
     lines.append(f"**RELEASE GATE {verdict}**")
     lines.append("")
-    lines.append(
-        "Held-out generator-text agent 12/12 is a separate check and is not this score."
-    )
+    lines.append("Held-out generator-text agent 12/12 is a separate check and is not this score.")
     return "\n".join(lines) + "\n"
 
 
