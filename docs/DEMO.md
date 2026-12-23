@@ -75,6 +75,7 @@ Expected: the deployment becomes Ready, the evaluation Job completes, and rollba
 
 ## Limitations
 
-- The default path uses CPU stubs and 12 synthetic drawings; it does not measure real detector, OCR, or VLM quality.
-- Optional real-model backends and GPU serving manifests have no recorded end-to-end GPU deployment.
+- The default path uses CPU stubs and 12 synthetic drawings. Stub reports do not measure YOLO or LLaVA quality.
+- A Tesseract 5.3.4 recording on the same 12 drawings is in [`reports/eval-tesseract.md`](../reports/eval-tesseract.md). Localization in that run is the stub detector. YOLO and LLaVA were not run.
+- Optional GPU serving manifests have no recorded end-to-end GPU deployment.
 - Kind readiness and rollback checks are local integration evidence, not production hardening.

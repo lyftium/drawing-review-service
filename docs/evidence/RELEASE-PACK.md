@@ -6,6 +6,7 @@ What is **implemented** and **recorded in this repository**, with the boundary o
 |---|---|---|---|
 | CPU tests | [`laptop-smoke-2026-11-04.md`](laptop-smoke-2026-11-04.md) and CI | Service contracts, stubs, and evaluation harness | No GPU or real-model quality |
 | Golden evaluation | `make eval` | Synthetic golden-set gates run | Synthetic drawings only |
+| Tesseract OCR | [`reports/eval-tesseract.md`](../../reports/eval-tesseract.md) | Tesseract 5.3.4 on the same 12 synthetic drawings | Stub localization; not YOLO or LLaVA |
 | Manifest schema | [`kubeconform-2026-11-04.md`](kubeconform-2026-11-04.md) | Kubernetes and optional serving overlays validate | Not a live cluster apply |
 | Kind deployment | [`kind-smoke-2026-11-04.md`](kind-smoke-2026-11-04.md) and [`kind-apply/`](kind-apply/) | Local readiness, evaluation completion, and rollback | CPU stubs; local cluster |
 | Model/data/risk records | [`../model-card.md`](../model-card.md), [`../data-card.md`](../data-card.md), [`../risk-register.md`](../risk-register.md) | Engineering limits and controls documented | Not a compliance claim |
@@ -21,4 +22,4 @@ make eval
 make validate   # additionally needs kubectl and kubeconform
 ```
 
-A further real-model/GPU deployment would need its own weights, environment, evaluation protocol, and evidence. This pack makes no such claim.
+YOLO and LLaVA still need drawing-trained weights, a GPU or serving endpoint, and their own evaluation. This pack records a Tesseract OCR run on synthetic pages. It makes no YOLO, LLaVA, or GPU-deployment claim.

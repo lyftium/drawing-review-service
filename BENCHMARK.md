@@ -2,7 +2,7 @@
 
 ## What is measured
 
-This benchmark tests the service's evaluation harness with **12 synthetic drawings and deterministic CPU stub backends**. It separates extraction from business-review correctness: detection precision/recall/F1 at IoU 0.5, OCR character error rate, field accuracy, business-defect P/R/F1, drawing-verdict accuracy, and clean-drawing false-alarm rate. It does **not** measure YOLO, Tesseract, VLM, or real-model drawing quality.
+This benchmark tests the service's evaluation harness with **12 synthetic drawings and deterministic CPU stub backends**. It separates extraction from business-review correctness: detection precision/recall/F1 at IoU 0.5, OCR character error rate, field accuracy, business-defect P/R/F1, drawing-verdict accuracy, and clean-drawing false-alarm rate. Stub figures do **not** measure YOLO, Tesseract, VLM, or real-model drawing quality. A separate Tesseract 5.3.4 recording on the same 12 drawings is reported below.
 
 No drawing images or source documents are published in this report. The repository generates disposable synthetic images locally.
 
@@ -45,7 +45,32 @@ The noisy settings are 0.05 drop rate, 4-pixel jitter, and 0.03 character error 
 
 Acceptable extraction recall can coexist with an unacceptable business result: noisy stubs reduced detection recall to 0.9419 but business-defect recall to 0.8333 and clean-drawing false-alarm rate to 0.75. That is why the service does not equate extracted-symbol quality with drawing-review correctness.
 
-This is a small deterministic stub fixture. It provides repeatability and failure-path evidence, not a real-model accuracy claim, a production quality guarantee, or evidence of GPU-backed deployment. The checked reports include their own config/dataset/backend lineage; their recorded source hash is retained rather than rewritten to look like the current revision.
+This is a small deterministic stub fixture. It provides repeatability and failure-path evidence, not a YOLO or LLaVA accuracy claim, a production quality guarantee, or evidence of GPU-backed deployment. The checked stub reports include their own config/dataset/backend lineage; their recorded source hash is retained rather than rewritten to look like the current revision.
+
+## Tesseract OCR on the same 12 synthetic drawings
+
+Pass rule, frozen before scoring: the existing `gates.yaml` thresholds (detection recall ≥ 0.90, OCR character error rate ≤ 0.05, business-defect recall ≥ 0.95, clean-drawing false-alarm rate ≤ 0.10). One run, n=12, golden seed 7, dataset `c1cb983a34a79644`.
+
+```bash
+drawing-review golden --dir golden
+python3 bench/tesseract_golden_eval.py --data golden \
+  --report reports/eval-tesseract.md \
+  --json results/eval-tesseract-golden.json
+```
+
+Backends: `stub-detector/1` (PNG metadata, not pixels), Tesseract 5.3.4 (`--psm 7` on each region crop), `rules-interpreter/1`. Saved report: [`reports/eval-tesseract.md`](reports/eval-tesseract.md). Raw file: [`results/eval-tesseract-golden.json`](results/eval-tesseract-golden.json).
+
+| Metric | Tesseract 5.3.4 + stub detector |
+|---|---:|
+| Detection precision / recall / F1 @ IoU 0.5 | 1.0 / 1.0 / 1.0 |
+| OCR character error rate | 0.2045 |
+| Field accuracy | 0.5864 |
+| Business-defect precision / recall / F1 | 0.75 / 0.5 / 0.6 |
+| Drawing-verdict accuracy | 0.6667 |
+| Clean-drawing false-alarm rate | 0.0 |
+| Release gate | **Fail** |
+
+Detection 1.0 / 1.0 / 1.0 is stub localization, not YOLO. OCR character error rate 0.2045 fails the 0.05 gate. Business-defect recall 0.5 fails the 0.95 gate. Exact OCR string match was 44/155; parse success was 82/155. Common misses included dropped spaces (`DATUM A` → `DATUMA`), empty feature-control-frame reads, and `|` / `0` substitutions. YOLO was not run (no drawing-trained weights). LLaVA was not run (no GPU, no vLLM endpoint). CI does not install Tesseract.
 
 ## Held-out drawing agent eval
 

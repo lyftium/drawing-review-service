@@ -6,9 +6,9 @@
 
 ## Abstract
 
-A drawing-analysis workflow is difficult to hand over when its models, inputs, and checks live in one local script. This repository separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kind packaging. The public evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. The same harness with noisy stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still passes detection recall (0.9419 ≥ 0.9) and OCR character error rate (0.0233 ≤ 0.05), and fails business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). The noisy release gate is Fail. These figures test the harness. They are stub-backend results on synthetic pages. This repository records no YOLO, Tesseract, or LLaVA quality number. Recorded cluster evidence is local Kind; OpenShift overlays are manifests and were not applied to a live cluster.
+A drawing-analysis workflow is difficult to hand over when its models, inputs, and checks live in one local script. This repository separates that workflow into a FastAPI service with pluggable inference backends, typed results, a reproducible evaluation harness, and container plus local Kind packaging. The public stub evaluation uses 12 synthetic drawings and deterministic CPU stubs. Clean stubs pass every recorded release gate. The same harness with noisy stubs (drop rate 0.05, 4 px jitter, character error rate 0.03) still passes detection recall (0.9419 ≥ 0.9) and OCR character error rate (0.0233 ≤ 0.05), and fails business-defect recall (0.8333, threshold 0.95) and the clean-drawing false-alarm gate (0.75, threshold 0.1). The noisy release gate is Fail. Those stub figures test the harness. A separate Tesseract 5.3.4 run on the same 12 drawings, with stub localization, measured OCR character error rate 0.2045 (gate ≤ 0.05, Fail) and business-defect recall 0.5 (gate ≥ 0.95, Fail). That Tesseract run is not a YOLO or LLaVA score. Recorded cluster evidence is local Kind; OpenShift overlays are manifests and were not applied to a live cluster.
 
-Service FastAPI de revue de plans (stubs CPU + Kind local) — pas une mesure de qualité modèle réelle.
+Service FastAPI de revue de plans (stubs CPU, Tesseract OCR mesuré, Kind local) — pas un score YOLO ou LLaVA.
 
 **Keywords:** drawing review, FastAPI, evaluation gates, synthetic drawings, OCR, object detection, Kubernetes (Kind)
 
@@ -89,9 +89,26 @@ A separate held-out check scored a tool-calling agent on generator text. [`bench
 
 The agent retrieved generator region id, kind, and text, then called the published checker and returned that checker's ERROR rule ids. Oracle 12/12 is a fixture check on the same generator text. This is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop.
 
+A real OCR backend was then run on the same golden 12 drawings (seed 7, dataset `c1cb983a34a79644`). Pass rule, frozen before scoring, is the existing `gates.yaml` release gates. Detector remained `stub-detector/1`, which reads PNG metadata. OCR was Tesseract 5.3.4 on each region crop with `--psm 7`, the same contract as `TesseractOcr`. Interpreter was `rules-interpreter/1`. Saved report: [`reports/eval-tesseract.md`](reports/eval-tesseract.md). Raw file: [`results/eval-tesseract-golden.json`](results/eval-tesseract-golden.json). Harness: [`bench/tesseract_golden_eval.py`](bench/tesseract_golden_eval.py).
+
+| Metric | Tesseract 5.3.4 + stub detector |
+|---|---:|
+| Detection precision / recall / F1 @ IoU 0.5 | 1.0 / 1.0 / 1.0 (stub localization, not YOLO) |
+| OCR character error rate | 0.2045 |
+| Field accuracy | 0.5864 |
+| Exact OCR string match | 44 / 155 |
+| Parse success | 82 / 155 |
+| Business-defect precision / recall / F1 | 0.75 / 0.5 / 0.6 |
+| Business-defect TP / FP / FN | 6 / 2 / 6 |
+| Drawing-verdict accuracy | 0.6667 |
+| Clean-drawing false-alarm rate | 0.0 |
+| Release gate | **Fail** |
+
+Tesseract gates, as recorded: detection recall 1.0 passes (≥ 0.9) because localization is the stub; OCR character error rate 0.2045 fails (≤ 0.05); business-defect recall 0.5 fails (≥ 0.95); clean-drawing false-alarm rate 0.0 passes (≤ 0.1). YOLO was not run: this repository ships no drawing-trained weights, and `/models/yolo/best.pt` was absent. LLaVA was not run: no GPU and no vLLM endpoint.
+
 ## 3. Limits
 
-The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. The held-out agent check uses generator text, one 1.5B Q4_K_M model, one CPU run, and n=12. It is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). OpenShift overlays are manifests; they were not applied to a live cluster ([`docs/openshift.md`](docs/openshift.md), [`docs/kserve.md`](docs/kserve.md)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
+The public set is 12 synthetic drawings. Stub figures remain stub-backend results. The Tesseract figures are OCR on stub-localized crops of those synthetic pages, not a YOLO detector score and not a LLaVA score. Optional GPU serving manifests are outside CI, and this repository records no GPU-backed deployment. The held-out agent check uses generator text, one 1.5B Q4_K_M model, one CPU run, and n=12. It is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). OpenShift overlays are manifests; they were not applied to a live cluster ([`docs/openshift.md`](docs/openshift.md), [`docs/kserve.md`](docs/kserve.md)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked stub reports.
 
 ## Availability
 

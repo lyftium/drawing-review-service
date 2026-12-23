@@ -1,0 +1,1436 @@
+{
+  "n_drawings": 12,
+  "extraction": {
+    "detection": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 155,
+      "fp": 0,
+      "fn": 0
+    },
+    "ocr_cer": 0.2045,
+    "field_accuracy": 0.5864
+  },
+  "business": {
+    "defects": {
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1": 0.6,
+      "tp": 6,
+      "fp": 2,
+      "fn": 6
+    },
+    "verdict_accuracy": 0.6667,
+    "clean_false_alarm_rate": 0.0
+  },
+  "per_drawing": [
+    {
+      "file": "syn-000.png",
+      "expected": [],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-16",
+          "kind": "title_block",
+          "truth": "PN: SYN-4374 REV: D",
+          "pred": "PN: SYN-4374 REV: D",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-7",
+          "kind": "fcf",
+          "truth": "PERP|0.25|C",
+          "pred": "PERP|0.25]C |",
+          "cer": 0.2727,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-6",
+          "kind": "fcf",
+          "truth": "PERP|0.02|A|C",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "FLAT|0.02",
+          "pred": "FLAT|0.02 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PERP|0.02|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "POS|0.10|C",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-9",
+          "kind": "dimension",
+          "truth": "103.58 +0.05/-0.05",
+          "pred": "103.58 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "DIA 50.01 +0.02/-0.02",
+          "pred": "DIA 50.01 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-11",
+          "kind": "dimension",
+          "truth": "83.11 +0.01/-0.01",
+          "pred": "83.11 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-10",
+          "kind": "dimension",
+          "truth": "66.72 +0.05/-0.05",
+          "pred": "66.72 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-15",
+          "kind": "bom_row",
+          "truth": "4 | PRT-733 | QTY 1",
+          "pred": "4| PRT-733| QTY 1",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-14",
+          "kind": "bom_row",
+          "truth": "3 | PRT-677 | QTY 2",
+          "pred": "3| PRT-677 | QTY 2",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-13",
+          "kind": "bom_row",
+          "truth": "2 | PRT-660 | QTY 2",
+          "pred": "2| PRT-660| QTY 2",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-12",
+          "kind": "bom_row",
+          "truth": "1 | PRT-481 | QTY 4",
+          "pred": "1| PRT-481 | QTY 4",
+          "cer": 0.0526,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-001.png",
+      "expected": [
+        "R007",
+        "R008"
+      ],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-13",
+          "kind": "title_block",
+          "truth": "PN: SYN-2064 REV: A",
+          "pred": "PN: SYN-2064 REV: A",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PARA|0.25|A",
+          "pred": "PARA|",
+          "cer": 0.5455,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PARA|0.25|B|C",
+          "pred": "| PARA|O.25|B|C_",
+          "cer": 0.3077,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PERP|0.05|C",
+          "pred": "PERP|0.05]C |",
+          "cer": 0.2727,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-9",
+          "kind": "dimension",
+          "truth": "44.62 +0.10/-0.10",
+          "pred": "44.62 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "DIA 13.00 +0.05/-0.05",
+          "pred": "DIA 13.00 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "60.72 +0.01/-0.01",
+          "pred": "60.72 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "DIA 52.50 +0.05/-0.05",
+          "pred": "DIA 52.50 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-12",
+          "kind": "bom_row",
+          "truth": "1 | PRT-813 | QTY 8",
+          "pred": "1| PRT-813| QTY8",
+          "cer": 0.1579,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "2 | PRT-376 | QTY 2",
+          "pred": "2| PRT-376 | QTY 2",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "1 | PRT-960 | QTY 0",
+          "pred": "1| PRT-960 | QTY O",
+          "cer": 0.1053,
+          "parse_ok": false
+        }
+      ]
+    },
+    {
+      "file": "syn-002.png",
+      "expected": [
+        "R005",
+        "R006"
+      ],
+      "raised": [
+        "R005",
+        "R006"
+      ],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-4800",
+          "pred": "PN: SYN-4800,",
+          "cer": 0.0833,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "FLAT|0.20",
+          "pred": "FLAT|0.20",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PERP|0.10|A",
+          "pred": "PERP|O.10,A",
+          "cer": 0.1818,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "FLAT|0.02",
+          "pred": "FLAT|0.02 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "POS|0.20|A|B",
+          "pred": "| Pos}o.20)a)B |",
+          "cer": 0.9167,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "104.22 +0.05/-0.05",
+          "pred": "104.22 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "36.23 +0.02/-0.02",
+          "pred": "36.23 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "13.35 -0.10/+0.10",
+          "pred": "13.35 -0.10/+0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "1 | PRT-336 | QTY 7",
+          "pred": "1| PRT-336 | QTY 7",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "3 | PRT-254 | QTY 3",
+          "pred": "3| PRT-254| QTY 3",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "2 | PRT-184 | QTY 3",
+          "pred": "2| PRT-184| QTY 3",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-003.png",
+      "expected": [],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-10",
+          "kind": "title_block",
+          "truth": "PN: SYN-1003 REV: E",
+          "pred": "PN: SYN-1003 REV: E",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PROF|0.20|B|C",
+          "pred": "| PROF|0.20|B]C_",
+          "cer": 0.3077,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PERP|0.25|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PERP|0.20|C|B",
+          "pred": "| PERP|O.20\\C|B |",
+          "cer": 0.4615,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "11.81 +0.02/-0.02",
+          "pred": "11.81 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "DIA 59.86 +0.10/-0.10",
+          "pred": "DIA 59.86 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "2 | PRT-204 | QTY 1",
+          "pred": "2| PRT-204| QTY 1",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-8",
+          "kind": "bom_row",
+          "truth": "1 | PRT-715 | QTY 6",
+          "pred": "1| PRT-715| QTY6",
+          "cer": 0.1579,
+          "parse_ok": false
+        }
+      ]
+    },
+    {
+      "file": "syn-004.png",
+      "expected": [
+        "R002"
+      ],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-6827 REV: B",
+          "pred": "PN: SYN-6827 REV: B",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-6",
+          "kind": "fcf",
+          "truth": "PARA|0.10|A|B",
+          "pred": "| PARA|O.10)AB",
+          "cer": 0.3846,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PARA|0.02|A",
+          "pred": "PARA|",
+          "cer": 0.5455,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "POS|0.20|B|A",
+          "pred": "| Pos|0.20)B)A |",
+          "cer": 0.6667,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "FLAT|0.05|A",
+          "pred": "FLAT|O.05|A |",
+          "cer": 0.2727,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "FLAT|0.05",
+          "pred": "FLAT|0.05 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "67.01 +0.01/-0.01",
+          "pred": "67.01 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "DIA 114.31 +0.05/-0.05",
+          "pred": "DIA 114.31 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "1 | PRT-812 | QTY 2",
+          "pred": "1| PRT-812 | QTY 2",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "3 | PRT-271 | QTY 6",
+          "pred": "3| PRT-271| QTY 6",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "2 | PRT-630 | QTY 5",
+          "pred": "2| PRT-630| QTY 5",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-005.png",
+      "expected": [
+        "R006",
+        "R008"
+      ],
+      "raised": [
+        "R006",
+        "R008"
+      ],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-4265",
+          "pred": "PN: SYN-4265,",
+          "cer": 0.0833,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PARA|0.20|A|B",
+          "pred": "| PARA|O.20)AB |",
+          "cer": 0.5385,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PROF|0.20|A|B",
+          "pred": "| PROF|0.20)AB |",
+          "cer": 0.4615,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "PERP|0.20|A",
+          "pred": "PERP|O.20/A",
+          "cer": 0.1818,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "DIA 58.53 +0.05/-0.05",
+          "pred": "DIA 58.53 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "DIA 46.30 +0.02/-0.02",
+          "pred": "DIA 46.30 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-5",
+          "kind": "dimension",
+          "truth": "97.79 +0.05/-0.05",
+          "pred": "97.79 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "2 | PRT-918 | QTY 6",
+          "pred": "2| PRT-918| QTY 6",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-8",
+          "kind": "bom_row",
+          "truth": "1 | PRT-590 | QTY 1",
+          "pred": "1| PRT-590| QTY 1",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "1 | PRT-497 | QTY 2",
+          "pred": "1| PRT-497 | QTY 2",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "3 | PRT-954 | QTY 2",
+          "pred": "3| PRT-954| QTY 2",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-006.png",
+      "expected": [],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-4457 REV: A",
+          "pred": "PN: SYN-4457 REV: A",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-7",
+          "kind": "fcf",
+          "truth": "PROF|0.25|C|B",
+          "pred": "| PROF|0.25|C|B",
+          "cer": 0.1538,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-6",
+          "kind": "fcf",
+          "truth": "PERP|0.25|C|A",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PERP|0.05|A",
+          "pred": "PERP|O.05|A",
+          "cer": 0.0909,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "FLAT|0.02",
+          "pred": "FLAT|0.02 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "FLAT|0.20",
+          "pred": "FLAT|0.20",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-9",
+          "kind": "dimension",
+          "truth": "96.73 +0.01/-0.01",
+          "pred": "96.73 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "DIA 67.64 +0.02/-0.02",
+          "pred": "DIA 67.64 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "2 | PRT-945 | QTY 4",
+          "pred": "2| PRT-945 | QTY 4",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "1 | PRT-992 | QTY 7",
+          "pred": "1| PRT-992 | QTY7",
+          "cer": 0.1053,
+          "parse_ok": false
+        }
+      ]
+    },
+    {
+      "file": "syn-007.png",
+      "expected": [
+        "R004"
+      ],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-10",
+          "kind": "title_block",
+          "truth": "PN: SYN-1691 REV: A",
+          "pred": "PN: SYN-1691 REV: A",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PERP|0.00|A",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PROF|0.25|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PARA|0.20|A|B",
+          "pred": "| PARA|O.20)AB |",
+          "cer": 0.5385,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "PROF|0.20|A",
+          "pred": "PROF|0.20)A",
+          "cer": 0.0909,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "41.81 +0.10/-0.10",
+          "pred": "41.81 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "20.42 +0.01/-0.01",
+          "pred": "20.42 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "2 | PRT-383 | QTY 4",
+          "pred": "2| PRT-383| QTY 4",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-8",
+          "kind": "bom_row",
+          "truth": "1 | PRT-354 | QTY 1",
+          "pred": "1| PRT-354| QTY 1",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-008.png",
+      "expected": [
+        "R005",
+        "R008"
+      ],
+      "raised": [
+        "R001",
+        "R005"
+      ],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-8663 REV: B",
+          "pred": "PN: SYN-8663 REV: B",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-7",
+          "kind": "fcf",
+          "truth": "FLAT|0.10",
+          "pred": "FLAT|0.10 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-6",
+          "kind": "fcf",
+          "truth": "PERP|0.20|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "PROF|0.10|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PARA|0.20|C|A",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PROF|0.25|C",
+          "pred": "PROF|0.25|C |",
+          "cer": 0.1818,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-9",
+          "kind": "dimension",
+          "truth": "81.66 +0.01/-0.01",
+          "pred": "81.66 +0.01/-0.01",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "DIA 81.85 -0.10/+0.10",
+          "pred": "DIA 81.85 -0.10/+0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "1 | PRT-240 | QTY 5",
+          "pred": "1| PRT-240| QTY5",
+          "cer": 0.1579,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "1 | PRT-246 | QTY 6",
+          "pred": "1| PRT-246 | QTY 6",
+          "cer": 0.0526,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-009.png",
+      "expected": [],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-10",
+          "kind": "title_block",
+          "truth": "PN: SYN-7918 REV: C",
+          "pred": "PN: SYN-7918 REV: C",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "POS|0.10|B|A",
+          "pred": "| Pos|0.10,B)A |",
+          "cer": 0.6667,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PERP|0.10|A|B",
+          "pred": "| PERP|O.10)4]B",
+          "cer": 0.4615,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "PERP|0.20|B|A",
+          "pred": "| PERP|O.20/B)A",
+          "cer": 0.3846,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "DIA 16.15 +0.05/-0.05",
+          "pred": "DIA 16.15 +0.05/-0.05 |",
+          "cer": 0.0952,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "11.46 +0.02/-0.02",
+          "pred": "11.46 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-5",
+          "kind": "dimension",
+          "truth": "42.45 +0.05/-0.05",
+          "pred": "42.45 +0.05/-0.05",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "2 | PRT-939 | QTY 3",
+          "pred": "2| PRT-939| QTY 3",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-8",
+          "kind": "bom_row",
+          "truth": "1 | PRT-873 | QTY 5",
+          "pred": "1| PRT-873| QTY5",
+          "cer": 0.1579,
+          "parse_ok": false
+        }
+      ]
+    },
+    {
+      "file": "syn-010.png",
+      "expected": [
+        "R003"
+      ],
+      "raised": [],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-5997 REV: E",
+          "pred": "PN: SYN-5997 REV: E",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "POS|0.20",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "POS|0.10|A",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "fcf-2",
+          "kind": "fcf",
+          "truth": "PARA|0.02|B",
+          "pred": "",
+          "cer": 1.0,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "DIA 35.07 +0.02/-0.02",
+          "pred": "DIA 35.07 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "119.34 +0.10/-0.10",
+          "pred": "119.34 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-5",
+          "kind": "dimension",
+          "truth": "DIA 104.08 +0.10/-0.10",
+          "pred": "DIA 104.08 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "2 | PRT-368 | QTY 3",
+          "pred": "2| PRT-368 | QTY 3",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-8",
+          "kind": "bom_row",
+          "truth": "1 | PRT-212 | QTY 4",
+          "pred": "1| PRT-212| QTY 4",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "4 | PRT-419 | QTY 4",
+          "pred": "4| PRT-419 | QTY 4",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "3 | PRT-285 | QTY 1",
+          "pred": "3| PRT-285| QTY 1",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    },
+    {
+      "file": "syn-011.png",
+      "expected": [
+        "R005"
+      ],
+      "raised": [
+        "R001",
+        "R005"
+      ],
+      "ocr": [
+        {
+          "region_id": "title_block-12",
+          "kind": "title_block",
+          "truth": "PN: SYN-3126 REV: A",
+          "pred": "PN: SYN-3126 REV: A",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-5",
+          "kind": "fcf",
+          "truth": "FLAT|0.05",
+          "pred": "FLAT|0.05 |",
+          "cer": 0.2222,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-4",
+          "kind": "fcf",
+          "truth": "PROF|0.25|C",
+          "pred": "PROF|0.25|C |",
+          "cer": 0.1818,
+          "parse_ok": true
+        },
+        {
+          "region_id": "fcf-3",
+          "kind": "fcf",
+          "truth": "PARA|0.02|A",
+          "pred": "PARA|",
+          "cer": 0.5455,
+          "parse_ok": false
+        },
+        {
+          "region_id": "dimension-8",
+          "kind": "dimension",
+          "truth": "39.70 +0.02/-0.02",
+          "pred": "39.70 +0.02/-0.02",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-7",
+          "kind": "dimension",
+          "truth": "67.33 +0.10/-0.10",
+          "pred": "67.33 +0.10/-0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "dimension-6",
+          "kind": "dimension",
+          "truth": "16.33 -0.10/+0.10",
+          "pred": "16.33 -0.10/+0.10",
+          "cer": 0.0,
+          "parse_ok": true
+        },
+        {
+          "region_id": "datum-2",
+          "kind": "datum",
+          "truth": "DATUM C",
+          "pred": "DATUMC",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-1",
+          "kind": "datum",
+          "truth": "DATUM B",
+          "pred": "DATUMB",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "datum-0",
+          "kind": "datum",
+          "truth": "DATUM A",
+          "pred": "DATUMA",
+          "cer": 0.1429,
+          "parse_ok": false
+        },
+        {
+          "region_id": "bom_row-9",
+          "kind": "bom_row",
+          "truth": "1 | PRT-952 | QTY 4",
+          "pred": "1| PRT-952| QTY 4",
+          "cer": 0.1053,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-11",
+          "kind": "bom_row",
+          "truth": "3 | PRT-155 | QTY 6",
+          "pred": "3| PRT-155 | QTY 6",
+          "cer": 0.0526,
+          "parse_ok": true
+        },
+        {
+          "region_id": "bom_row-10",
+          "kind": "bom_row",
+          "truth": "2 | PRT-514 | QTY 3",
+          "pred": "2| PRT-514| QTY 3",
+          "cer": 0.1053,
+          "parse_ok": true
+        }
+      ]
+    }
+  ],
+  "ocr_regions": 155,
+  "field_n": 382,
+  "field_ok": 224,
+  "gates": {
+    "passed": false,
+    "checks": [
+      {
+        "metric": "extraction.detection.recall",
+        "min": 0.9,
+        "value": 1.0,
+        "passed": true
+      },
+      {
+        "metric": "extraction.ocr_cer",
+        "max": 0.05,
+        "value": 0.2045,
+        "passed": false
+      },
+      {
+        "metric": "business.defects.recall",
+        "min": 0.95,
+        "value": 0.5,
+        "passed": false
+      },
+      {
+        "metric": "business.clean_false_alarm_rate",
+        "max": 0.1,
+        "value": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "lineage": {
+    "kind": "eval-tesseract",
+    "timestamp": "2026-12-23T00:37:14+00:00",
+    "git_sha": "3b68a1e37529",
+    "backends": {
+      "detector": "stub-detector/1",
+      "ocr": "tesseract 5.3.4",
+      "interpreter": "rules-interpreter/1"
+    },
+    "dataset_hash": "c1cb983a34a79644",
+    "detector_note": "stub-detector/1 reads PNG metadata; detection P/R/F1 is not YOLO quality",
+    "ocr_contract": "region crop, tesseract --psm 7, same as TesseractOcr",
+    "pass_rule": [
+      "extraction.detection.recall >= 0.90",
+      "extraction.ocr_cer <= 0.05",
+      "business.defects.recall >= 0.95",
+      "business.clean_false_alarm_rate <= 0.10"
+    ]
+  }
+}
