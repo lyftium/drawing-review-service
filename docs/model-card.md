@@ -35,6 +35,7 @@ Pin revisions in deploy config and record them in every `lineage` payload (`git_
 - Eval Job / CI records dataset hash + scores; release blocked on gate failure.
 - Public scores are on a **synthetic** golden set — not a claim about production drawings.
 - Stub reports measure the harness. The Tesseract recording in [`reports/eval-tesseract.md`](../reports/eval-tesseract.md) is OCR on stub-localized synthetic crops. It is not a YOLO or LLaVA score.
+- The YOLO recording in [`reports/eval-yolo-heldout.md`](../reports/eval-yolo-heldout.md) is a held-out detector score on 12 synthetic drawings after training on this repository's generator. Detection recall 0.7613 fails the 0.90 gate. It is not a production detector score and not a LLaVA score.
 
 ## Limitations and failure modes
 

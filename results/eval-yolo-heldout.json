@@ -1,0 +1,145 @@
+{
+  "n_drawings": 12,
+  "held_out_seed": 7,
+  "train_seed": 42,
+  "train_n": 64,
+  "classes": [
+    "fcf",
+    "dimension",
+    "datum",
+    "title_block",
+    "bom_row"
+  ],
+  "conf": 0.25,
+  "iou_match": 0.5,
+  "extraction": {
+    "detection": {
+      "precision": 0.8551,
+      "recall": 0.7613,
+      "f1": 0.8055,
+      "tp": 118,
+      "fp": 20,
+      "fn": 37
+    }
+  },
+  "gate": {
+    "metric": "extraction.detection.recall",
+    "min": 0.9,
+    "value": 0.7613,
+    "passed": false
+  },
+  "per_drawing": [
+    {
+      "file": "syn-000.png",
+      "n_truth": 17,
+      "n_pred": 11,
+      "tp": 9,
+      "fp": 2,
+      "fn": 8
+    },
+    {
+      "file": "syn-001.png",
+      "n_truth": 14,
+      "n_pred": 11,
+      "tp": 10,
+      "fp": 1,
+      "fn": 4
+    },
+    {
+      "file": "syn-002.png",
+      "n_truth": 13,
+      "n_pred": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 3
+    },
+    {
+      "file": "syn-003.png",
+      "n_truth": 11,
+      "n_pred": 11,
+      "tp": 9,
+      "fp": 2,
+      "fn": 2
+    },
+    {
+      "file": "syn-004.png",
+      "n_truth": 13,
+      "n_pred": 12,
+      "tp": 11,
+      "fp": 1,
+      "fn": 2
+    },
+    {
+      "file": "syn-005.png",
+      "n_truth": 13,
+      "n_pred": 11,
+      "tp": 11,
+      "fp": 0,
+      "fn": 2
+    },
+    {
+      "file": "syn-006.png",
+      "n_truth": 13,
+      "n_pred": 12,
+      "tp": 10,
+      "fp": 2,
+      "fn": 3
+    },
+    {
+      "file": "syn-007.png",
+      "n_truth": 11,
+      "n_pred": 11,
+      "tp": 10,
+      "fp": 1,
+      "fn": 1
+    },
+    {
+      "file": "syn-008.png",
+      "n_truth": 13,
+      "n_pred": 13,
+      "tp": 11,
+      "fp": 2,
+      "fn": 2
+    },
+    {
+      "file": "syn-009.png",
+      "n_truth": 11,
+      "n_pred": 11,
+      "tp": 7,
+      "fp": 4,
+      "fn": 4
+    },
+    {
+      "file": "syn-010.png",
+      "n_truth": 13,
+      "n_pred": 11,
+      "tp": 9,
+      "fp": 2,
+      "fn": 4
+    },
+    {
+      "file": "syn-011.png",
+      "n_truth": 13,
+      "n_pred": 12,
+      "tp": 11,
+      "fp": 1,
+      "fn": 2
+    }
+  ],
+  "lineage": {
+    "timestamp": "2026-12-23T02:35:15+00:00",
+    "git_sha": "8c8c3869bf7e",
+    "dataset_hash": "c1cb983a34a79644",
+    "weights": "runs/yolo-synth/best.pt",
+    "weights_sha256": "e4bfb763dbda2b24e1fd1c6016a8155e87bebbc08db2ce70ee9d19ca85290504",
+    "architecture": "yolov8n.yaml",
+    "pretrained": false,
+    "device": "cpu"
+  },
+  "limits": [
+    "Synthetic drawings from this repository's generator, not real industrial sheets.",
+    "Not a production detector score.",
+    "CPU training from random initialization on generator labels.",
+    "A detection-gate fail is a valid published result."
+  ]
+}

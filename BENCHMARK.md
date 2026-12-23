@@ -2,7 +2,7 @@
 
 ## What is measured
 
-This benchmark tests the service's evaluation harness with **12 synthetic drawings and deterministic CPU stub backends**. It separates extraction from business-review correctness: detection precision/recall/F1 at IoU 0.5, OCR character error rate, field accuracy, business-defect P/R/F1, drawing-verdict accuracy, and clean-drawing false-alarm rate. Stub figures do **not** measure YOLO, Tesseract, VLM, or real-model drawing quality. A separate Tesseract 5.3.4 recording on the same 12 drawings is reported below.
+This benchmark tests the service's evaluation harness with **12 synthetic drawings and deterministic CPU stub backends**. It separates extraction from business-review correctness: detection precision/recall/F1 at IoU 0.5, OCR character error rate, field accuracy, business-defect P/R/F1, drawing-verdict accuracy, and clean-drawing false-alarm rate. Stub figures do **not** measure YOLO, Tesseract, VLM, or real-model drawing quality. A separate Tesseract 5.3.4 recording on the same 12 drawings is reported below. A held-out YOLO detector recording on those 12 drawings is reported after that.
 
 No drawing images or source documents are published in this report. The repository generates disposable synthetic images locally.
 
@@ -70,7 +70,30 @@ Backends: `stub-detector/1` (PNG metadata, not pixels), Tesseract 5.3.4 (`--psm 
 | Clean-drawing false-alarm rate | 0.0 |
 | Release gate | **Fail** |
 
-Detection 1.0 / 1.0 / 1.0 is stub localization, not YOLO. OCR character error rate 0.2045 fails the 0.05 gate. Business-defect recall 0.5 fails the 0.95 gate. Exact OCR string match was 44/155; parse success was 82/155. Common misses included dropped spaces (`DATUM A` → `DATUMA`), empty feature-control-frame reads, and `|` / `0` substitutions. YOLO was not run (no drawing-trained weights). LLaVA was not run (no GPU, no vLLM endpoint). CI does not install Tesseract.
+Detection 1.0 / 1.0 / 1.0 is stub localization, not YOLO. OCR character error rate 0.2045 fails the 0.05 gate. Business-defect recall 0.5 fails the 0.95 gate. Exact OCR string match was 44/155; parse success was 82/155. Common misses included dropped spaces (`DATUM A` → `DATUMA`), empty feature-control-frame reads, and `|` / `0` substitutions. LLaVA was not run (no GPU, no vLLM endpoint). CI does not install Tesseract.
+
+## YOLO detector on held-out synthetic drawings
+
+Pass rule, frozen before training and scoring: `extraction.detection.recall` ≥ 0.90 at IoU 0.5, from `gates.yaml`. Train seed 42, n=64. Held-out golden seed 7, n=12, dataset `c1cb983a34a79644`. The golden set was excluded from training. Architecture `yolov8n.yaml`, random initialization, CPU, 30 epochs, conf 0.25.
+
+```bash
+python bench/yolo_synth_train.py --work runs/yolo-synth
+python bench/yolo_heldout_eval.py --weights runs/yolo-synth/best.pt \
+  --report reports/eval-yolo-heldout.md \
+  --json results/eval-yolo-heldout.json
+```
+
+Saved report: [`reports/eval-yolo-heldout.md`](reports/eval-yolo-heldout.md). Raw file: [`results/eval-yolo-heldout.json`](results/eval-yolo-heldout.json). Protocol: [`bench/yolo_protocol.yaml`](bench/yolo_protocol.yaml).
+
+| Metric | YOLOv8n held-out golden |
+|---|---:|
+| Detection precision @ IoU 0.5 | 0.8551 |
+| Detection recall @ IoU 0.5 | 0.7613 |
+| Detection F1 @ IoU 0.5 | 0.8055 |
+| Detection TP / FP / FN | 118 / 20 / 37 |
+| Detection-recall gate | **Fail** |
+
+Detection recall 0.7613 fails the 0.90 gate. This is a synthetic held-out detector score, not a production detector score, and not a score on real industrial sheets. CI does not install Ultralytics or train YOLO.
 
 ## Held-out drawing agent eval
 
