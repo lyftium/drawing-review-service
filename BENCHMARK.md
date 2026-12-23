@@ -46,3 +46,7 @@ The noisy settings are 0.05 drop rate, 4-pixel jitter, and 0.03 character error 
 Acceptable extraction recall can coexist with an unacceptable business result: noisy stubs reduced detection recall to 0.9419 but business-defect recall to 0.8333 and clean-drawing false-alarm rate to 0.75. That is why the service does not equate extracted-symbol quality with drawing-review correctness.
 
 This is a small deterministic stub fixture. It provides repeatability and failure-path evidence, not a real-model accuracy claim, a production quality guarantee, or evidence of GPU-backed deployment. The checked reports include their own config/dataset/backend lineage; their recorded source hash is retained rather than rewritten to look like the current revision.
+
+## Held-out drawing agent eval
+
+A separate recording scores a tool-calling agent on generator region text, not on YOLO, Tesseract, or a VLM. Held-out seed 22, n=12, published golden seed 7. Qwen2.5-1.5B-Instruct Q4_K_M, llama.cpp b13605, temperature 0, CPU. The agent passed 12/12 after retrieving each drawing and calling `apply_published_rules`. The published verifier matched seeded defects on 12/12 from the same text. Harness: [`bench/heldout_agent_eval.py`](bench/heldout_agent_eval.py). Raw file: [`results/heldout-agent-eval-qwen25-1.5b-q4.json`](results/heldout-agent-eval-qwen25-1.5b-q4.json). This is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop. CI does not download the model.

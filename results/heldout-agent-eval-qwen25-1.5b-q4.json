@@ -1,0 +1,829 @@
+{
+  "recorded_at_utc": "2026-12-23T00:11:04.655410+00:00",
+  "git_sha": "dbe62682e540",
+  "n": 12,
+  "split": {
+    "heldout_seed": 22,
+    "golden_seed": 7,
+    "overlap": {
+      "drawing_region_text_sequences": 0,
+      "region_kind_text_pairs": 16
+    },
+    "clean_drawings": 4,
+    "defect_drawings": 8,
+    "seeded_defect_instances": 11
+  },
+  "evidence": "generator region id, kind, and text",
+  "pass_rule": [
+    "retrieve_drawing_evidence was called for the tasked drawing_id",
+    "final JSON error_rule_ids set equals the generator seeded defect rule ids",
+    "one run per drawing, temperature 0, no retries"
+  ],
+  "decode": {
+    "temperature": 0,
+    "max_tokens": 512,
+    "max_model_calls": 6
+  },
+  "tools": [
+    "list_heldout_drawings",
+    "retrieve_drawing_evidence",
+    "lookup_review_rule",
+    "apply_published_rules"
+  ],
+  "model": {
+    "id": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "quantization": "Q4_K_M"
+  },
+  "runtime": {
+    "name": "llama.cpp llama-server",
+    "version": "llama.cpp b13605 (2cd6e67b0)",
+    "upstream": "http://127.0.0.1:8088/v1"
+  },
+  "oracle": {
+    "n": 12,
+    "matched": 12,
+    "rate": 1.0,
+    "items": [
+      {
+        "drawing_id": "syn-000",
+        "expected": [],
+        "raised": [],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-001",
+        "expected": [
+          "R006"
+        ],
+        "raised": [
+          "R006"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-002",
+        "expected": [
+          "R003",
+          "R007"
+        ],
+        "raised": [
+          "R003",
+          "R007"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-003",
+        "expected": [],
+        "raised": [],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-004",
+        "expected": [
+          "R001",
+          "R006"
+        ],
+        "raised": [
+          "R001",
+          "R006"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-005",
+        "expected": [
+          "R004",
+          "R008"
+        ],
+        "raised": [
+          "R004",
+          "R008"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-006",
+        "expected": [],
+        "raised": [],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-007",
+        "expected": [
+          "R007"
+        ],
+        "raised": [
+          "R007"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-008",
+        "expected": [
+          "R004"
+        ],
+        "raised": [
+          "R004"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-009",
+        "expected": [],
+        "raised": [],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-010",
+        "expected": [
+          "R005"
+        ],
+        "raised": [
+          "R005"
+        ],
+        "match": true
+      },
+      {
+        "drawing_id": "syn-011",
+        "expected": [
+          "R002"
+        ],
+        "raised": [
+          "R002"
+        ],
+        "match": true
+      }
+    ]
+  },
+  "summary": {
+    "all": {
+      "n": 12,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "retrieved": {
+      "n": 12,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "exact_rule_ids": {
+      "n": 12,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "clean": {
+      "n": 4,
+      "passed": 4,
+      "rate": 1.0
+    },
+    "defect": {
+      "n": 8,
+      "passed": 8,
+      "rate": 1.0
+    },
+    "called_apply_published_rules": {
+      "n": 12,
+      "passed": 12,
+      "rate": 1.0
+    },
+    "called_lookup_review_rule": {
+      "n": 12,
+      "passed": 0,
+      "rate": 0.0
+    },
+    "called_list_heldout_drawings": {
+      "n": 12,
+      "passed": 0,
+      "rate": 0.0
+    }
+  },
+  "items": [
+    {
+      "drawing_id": "syn-000",
+      "expected": [],
+      "clean": true,
+      "retrieved": true,
+      "predicted": [],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-000",
+        "error_rule_ids": [],
+        "tool_response": "datum-0: DATUM A\ndatum-1: DATUM B\nfcf-2: POS|0.10|A\nfcf-3: PARA|0.02|A|B\nfcf-4: POS|0.25|B\ndimension-5: 52.90 +0.02/-0.02\ndimension-6: 71.61 +0.01/-0.01\ndimension-7: DIA 75.03 +0.05/-0.05\nbom_row-8: 1 | PRT-899 | QTY 5\nbom_row-9: 2 | PRT-386 | QTY 3\nbom_row-10: 3 | PRT-783 | QTY 5\ntitle_block-11: PN: SYN-4031 REV: D"
+      },
+      "answer_text": "{\"drawing_id\":\"syn-000\",\"error_rule_ids\":[],\"tool_response\":\"datum-0: DATUM A\\ndatum-1: DATUM B\\nfcf-2: POS|0.10|A\\nfcf-3: PARA|0.02|A|B\\nfcf-4: POS|0.25|B\\ndimension-5: 52.90 +0.02/-0.02\\ndimension-6: 71.61 +0.01/-0.01\\ndimension-7: DIA 75.03 +0.05/-0.05\\nbom_row-8: 1 | PRT-899 | QTY 5\\nbom_row-9: 2 | PRT-386 | QTY 3\\nbom_row-10: 3 | PRT-783 | QTY 5\\ntitle_block-11: PN: SYN-4031 REV: D\"}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-000"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-000"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1473,
+        "completion_tokens": 280
+      },
+      "duration_ms": 16368.8
+    },
+    {
+      "drawing_id": "syn-001",
+      "expected": [
+        "R006"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R006"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-001",
+        "error_rule_ids": [
+          "R006"
+        ]
+      },
+      "answer_text": "{\"drawing_id\": \"syn-001\", \"error_rule_ids\": [\"R006\"]}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-001"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-001"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1542,
+        "completion_tokens": 77
+      },
+      "duration_ms": 5356.1
+    },
+    {
+      "drawing_id": "syn-002",
+      "expected": [
+        "R003",
+        "R007"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R003",
+        "R007"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-002",
+        "error_rule_ids": [
+          "R003",
+          "R007"
+        ]
+      },
+      "answer_text": "{\"drawing_id\": \"syn-002\", \"error_rule_ids\": [\"R003\", \"R007\"]}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-002"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-002"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1532,
+        "completion_tokens": 83
+      },
+      "duration_ms": 5729.8
+    },
+    {
+      "drawing_id": "syn-003",
+      "expected": [],
+      "clean": true,
+      "retrieved": true,
+      "predicted": [],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-003",
+        "error_rule_ids": [],
+        "tool_response": "datum-0: DATUM A\ndatum-1: DATUM B\ndatum-2: DATUM C\nfcf-3: POS|0.25|C|A\nfcf-4: FLAT|0.10\nfcf-5: POS|0.25|A\nfcf-6: PERP|0.20|A\ndimension-7: DIA 91.43 +0.10/-0.10\ndimension-8: 83.90 +0.10/-0.10\nbom_row-9: 1 | PRT-215 | QTY 4\nbom_row-10: 2 | PRT-166 | QTY 5\ntitle_block-11: PN: SYN-3585 REV: B"
+      },
+      "answer_text": "{\"drawing_id\":\"syn-003\",\"error_rule_ids\":[],\"tool_response\":\"datum-0: DATUM A\\ndatum-1: DATUM B\\ndatum-2: DATUM C\\nfcf-3: POS|0.25|C|A\\nfcf-4: FLAT|0.10\\nfcf-5: POS|0.25|A\\nfcf-6: PERP|0.20|A\\ndimension-7: DIA 91.43 +0.10/-0.10\\ndimension-8: 83.90 +0.10/-0.10\\nbom_row-9: 1 | PRT-215 | QTY 4\\nbom_row-10: 2 | PRT-166 | QTY 5\\ntitle_block-11: PN: SYN-3585 REV: B\"}\"",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-003"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-003"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1453,
+        "completion_tokens": 261
+      },
+      "duration_ms": 13675.2
+    },
+    {
+      "drawing_id": "syn-004",
+      "expected": [
+        "R001",
+        "R006"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R001",
+        "R006"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-004",
+        "error_rule_ids": [
+          "R001",
+          "R006"
+        ]
+      },
+      "answer_text": "{\n  \"drawing_id\": \"syn-004\",\n  \"error_rule_ids\": [\"R001\", \"R006\"]\n}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-004"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-004"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1569,
+        "completion_tokens": 87
+      },
+      "duration_ms": 6000.5
+    },
+    {
+      "drawing_id": "syn-005",
+      "expected": [
+        "R004",
+        "R008"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R004",
+        "R008"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-005",
+        "error_rule_ids": [
+          "R004",
+          "R008"
+        ]
+      },
+      "answer_text": "{\n  \"drawing_id\": \"syn-005\",\n  \"error_rule_ids\": [\"R004\", \"R008\"]\n}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-005"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-005"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1646,
+        "completion_tokens": 87
+      },
+      "duration_ms": 7033.9
+    },
+    {
+      "drawing_id": "syn-006",
+      "expected": [],
+      "clean": true,
+      "retrieved": true,
+      "predicted": [],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-006",
+        "error_rule_ids": [],
+        "tool_response": "datum-0: DATUM A\ndatum-1: DATUM B\ndatum-2: DATUM C\nfcf-3: PARA|0.05|B\nfcf-4: PARA|0.20|B|A\nfcf-5: FLAT|0.10\nfcf-6: PERP|0.25|C\ndimension-7: 108.81 +0.10/-0.10\ndimension-8: DIA 63.64 +0.02/-0.02\ndimension-9: 99.42 +0.05/-0.05\nbom_row-10: 1 | PRT-363 | QTY 1\nbom_row-11: 2 | PRT-939 | QTY 4\nbom_row-12: 3 | PRT-216 | QTY 3\ntitle_block-13: PN: SYN-8876 REV: C"
+      },
+      "answer_text": "{\"drawing_id\":\"syn-006\",\"error_rule_ids\":[],\"tool_response\":\"datum-0: DATUM A\\ndatum-1: DATUM B\\ndatum-2: DATUM C\\nfcf-3: PARA|0.05|B\\nfcf-4: PARA|0.20|B|A\\nfcf-5: FLAT|0.10\\nfcf-6: PERP|0.25|C\\ndimension-7: 108.81 +0.10/-0.10\\ndimension-8: DIA 63.64 +0.02/-0.02\\ndimension-9: 99.42 +0.05/-0.05\\nbom_row-10: 1 | PRT-363 | QTY 1\\nbom_row-11: 2 | PRT-939 | QTY 4\\nbom_row-12: 3 | PRT-216 | QTY 3\\ntitle_block-13: PN: SYN-8876 REV: C\"}\"",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-006"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-006"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1528,
+        "completion_tokens": 306
+      },
+      "duration_ms": 15916.0
+    },
+    {
+      "drawing_id": "syn-007",
+      "expected": [
+        "R007"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R007"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-007",
+        "error_rule_ids": [
+          "R007"
+        ]
+      },
+      "answer_text": "{\n  \"drawing_id\": \"syn-007\",\n  \"error_rule_ids\": [\"R007\"]\n}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-007"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-007"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1592,
+        "completion_tokens": 81
+      },
+      "duration_ms": 6190.8
+    },
+    {
+      "drawing_id": "syn-008",
+      "expected": [
+        "R004"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R004"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-008",
+        "error_rule_ids": [
+          "R004"
+        ]
+      },
+      "answer_text": "{\n  \"drawing_id\": \"syn-008\",\n  \"error_rule_ids\": [\"R004\"]\n}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-008"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-008"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1547,
+        "completion_tokens": 81
+      },
+      "duration_ms": 5700.7
+    },
+    {
+      "drawing_id": "syn-009",
+      "expected": [],
+      "clean": true,
+      "retrieved": true,
+      "predicted": [],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-009",
+        "error_rule_ids": [],
+        "regions": [
+          {
+            "id": "datum-0",
+            "kind": "datum",
+            "text": "DATUM A"
+          },
+          {
+            "id": "datum-1",
+            "kind": "datum",
+            "text": "DATUM B"
+          },
+          {
+            "id": "datum-2",
+            "kind": "datum",
+            "text": "DATUM C"
+          },
+          {
+            "id": "fcf-3",
+            "kind": "fcf",
+            "text": "PROF|0.10|A"
+          },
+          {
+            "id": "fcf-4",
+            "kind": "fcf",
+            "text": "POS|0.25|B"
+          },
+          {
+            "id": "fcf-5",
+            "kind": "fcf",
+            "text": "POS|0.02|C|B"
+          },
+          {
+            "id": "fcf-6",
+            "kind": "fcf",
+            "text": "FLAT|0.02"
+          },
+          {
+            "id": "fcf-7",
+            "kind": "fcf",
+            "text": "PERP|0.20|A|B"
+          },
+          {
+            "id": "dimension-8",
+            "kind": "dimension",
+            "text": "68.99 +0.02/-0.02"
+          },
+          {
+            "id": "dimension-9",
+            "kind": "dimension",
+            "text": "42.05 +0.10/-0.10"
+          },
+          {
+            "id": "dimension-10",
+            "kind": "dimension",
+            "text": "108.93 +0.05/-0.05"
+          },
+          {
+            "id": "dimension-11",
+            "kind": "dimension",
+            "text": "22.34 +0.01/-0.01"
+          },
+          {
+            "id": "bom_row-12",
+            "kind": "bom_row",
+            "text": "1 | PRT-175 | QTY 7"
+          },
+          {
+            "id": "bom_row-13",
+            "kind": "bom_row",
+            "text": "2 | PRT-734 | QTY 6"
+          },
+          {
+            "id": "bom_row-14",
+            "kind": "bom_row",
+            "text": "3 | PRT-975 | QTY 1"
+          },
+          {
+            "id": "title_block-15",
+            "kind": "title_block",
+            "text": "PN: SYN-8877 REV: D"
+          }
+        ]
+      },
+      "answer_text": "{\"drawing_id\":\"syn-009\",\"error_rule_ids\":[],\"regions\":[{\"id\":\"datum-0\",\"kind\":\"datum\",\"text\":\"DATUM A\"},{\"id\":\"datum-1\",\"kind\":\"datum\",\"text\":\"DATUM B\"},{\"id\":\"datum-2\",\"kind\":\"datum\",\"text\":\"DATUM C\"},{\"id\":\"fcf-3\",\"kind\":\"fcf\",\"text\":\"PROF|0.10|A\"},{\"id\":\"fcf-4\",\"kind\":\"fcf\",\"text\":\"POS|0.25|B\"},{\"id\":\"fcf-5\",\"kind\":\"fcf\",\"text\":\"POS|0.02|C|B\"},{\"id\":\"fcf-6\",\"kind\":\"fcf\",\"text\":\"FLAT|0.02\"},{\"id\":\"fcf-7\",\"kind\":\"fcf\",\"text\":\"PERP|0.20|A|B\"},{\"id\":\"dimension-8\",\"kind\":\"dimension\",\"text\":\"68.99 +0.02/-0.02\"},{\"id\":\"dimension-9\",\"kind\":\"dimension\",\"text\":\"42.05 +0.10/-0.10\"},{\"id\":\"dimension-10\",\"kind\":\"dimension\",\"text\":\"108.93 +0.05/-0.05\"},{\"id\":\"dimension-11\",\"kind\":\"dimension\",\"text\":\"22.34 +0.01/-0.01\"},{\"id\":\"bom_row-12\",\"kind\":\"bom_row\",\"text\":\"1 | PRT-175 | QTY 7\"},{\"id\":\"bom_row-13\",\"kind\":\"bom_row\",\"text\":\"2 | PRT-734 | QTY 6\"},{\"id\":\"bom_row-14\",\"kind\":\"bom_row\",\"text\":\"3 | PRT-975 | QTY 1\"},{\"id\":\"title_block-15\",\"kind\":\"title_block\",\"text\":\"PN: SYN-8877 REV: D\"}]}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-009"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-009"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1591,
+        "completion_tokens": 476
+      },
+      "duration_ms": 23805.1
+    },
+    {
+      "drawing_id": "syn-010",
+      "expected": [
+        "R005"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R005"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-010",
+        "error_rule_ids": [
+          "R005"
+        ]
+      },
+      "answer_text": "{\"drawing_id\": \"syn-010\", \"error_rule_ids\": [\"R005\"]}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-010"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-010"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1467,
+        "completion_tokens": 77
+      },
+      "duration_ms": 5553.1
+    },
+    {
+      "drawing_id": "syn-011",
+      "expected": [
+        "R002"
+      ],
+      "clean": false,
+      "retrieved": true,
+      "predicted": [
+        "R002"
+      ],
+      "exact_rule_ids": true,
+      "pass": true,
+      "reasons": [],
+      "called_apply_published_rules": true,
+      "called_lookup_review_rule": false,
+      "called_list_heldout_drawings": false,
+      "answer": {
+        "drawing_id": "syn-011",
+        "error_rule_ids": [
+          "R002"
+        ]
+      },
+      "answer_text": "{\n  \"drawing_id\": \"syn-011\",\n  \"error_rule_ids\": [\"R002\"]\n}",
+      "tool_calls": [
+        {
+          "name": "retrieve_drawing_evidence",
+          "arguments": {
+            "drawing_id": "syn-011"
+          }
+        },
+        {
+          "name": "apply_published_rules",
+          "arguments": {
+            "drawing_id": "syn-011"
+          }
+        }
+      ],
+      "n_tool_calls": 2,
+      "model_calls": 2,
+      "usage": {
+        "prompt_tokens": 1506,
+        "completion_tokens": 81
+      },
+      "duration_ms": 5314.3
+    }
+  ],
+  "limits": [
+    "Synthetic drawings from the public generator. Not a vision eval.",
+    "Evidence was generator text, not YOLO, Tesseract, or a VLM.",
+    "One 1.5B Q4_K_M instruct model, CPU, n=12, one run, temperature 0.",
+    "Not a production agent score."
+  ],
+  "hardware": {
+    "cpu": "Intel Xeon Processor, 4 vCPU",
+    "ram_gib": 15,
+    "gpu": null,
+    "os": "Linux 6.12.120+ x86_64",
+    "python": "3.12.3"
+  },
+  "wall_clock_s": 116.6
+}

@@ -78,9 +78,20 @@ Figures below are copied from the two saved reports on the same 12 drawings.
 
 Noisy-stub gates, as recorded: detection recall 0.9419 passes (≥ 0.9); OCR character error rate 0.0233 passes (≤ 0.05); business-defect recall 0.8333 fails (≥ 0.95); clean-drawing false-alarm rate 0.75 fails (≤ 0.1). Clean stubs pass all four gates. A misread datum can raise a false alarm while detection precision stays at 1.0 (noisy detection FP = 0).
 
+A separate held-out check scored a tool-calling agent on generator text. [`bench/heldout_agent_eval.py`](bench/heldout_agent_eval.py) ran Qwen2.5-1.5B-Instruct Q4_K_M (SHA-256 `6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e`) through llama.cpp `llama-server` b13605, temperature 0, CPU, n=12, seed 22. The published golden seed is 7. No held-out drawing shares its region-text sequence with a golden drawing. Numbers below are copied from [`results/heldout-agent-eval-qwen25-1.5b-q4.json`](results/heldout-agent-eval-qwen25-1.5b-q4.json).
+
+| Slice | n | Passed | Rate |
+|---|---:|---:|---:|
+| agent pass | 12 | 12 | 1.0 |
+| retrieved the tasked drawing | 12 | 12 | 1.0 |
+| called `apply_published_rules` | 12 | 12 | 1.0 |
+| oracle: published verifier vs seeded defects | 12 | 12 | 1.0 |
+
+The agent retrieved generator region id, kind, and text, then called the published checker and returned that checker's ERROR rule ids. Oracle 12/12 is a fixture check on the same generator text. This is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop.
+
 ## 3. Limits
 
-The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). OpenShift overlays are manifests; they were not applied to a live cluster ([`docs/openshift.md`](docs/openshift.md), [`docs/kserve.md`](docs/kserve.md)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
+The public set is 12 synthetic drawings and stub backends. Optional real-model clients and GPU serving manifests are outside CI, and this repository records no GPU-backed deployment and no YOLO, Tesseract, or LLaVA quality number. The held-out agent check uses generator text, one 1.5B Q4_K_M model, one CPU run, and n=12. It is not a production agent score, not a vision eval, and not a NASA/NIST CAD loop. Kind transcripts are local integration evidence, including an initial evaluation-packaging failure and a later successful run ([`docs/evidence/kind-apply/`](docs/evidence/kind-apply/)). OpenShift overlays are manifests; they were not applied to a live cluster ([`docs/openshift.md`](docs/openshift.md), [`docs/kserve.md`](docs/kserve.md)). The gateway and external authentication drawn in the architecture are proposed boundaries, outside this API. Report source hash `4770ecc04298` is the hash stored in the checked reports.
 
 ## Availability
 
