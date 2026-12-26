@@ -116,7 +116,7 @@ A YOLO detector was then trained only on this repository's synthetic generator a
 | Detection TP / FP / FN | 118 / 20 / 37 |
 | Detection-recall gate (≥ 0.90) | **Fail** |
 
-This is a detector-only score on 12 synthetic drawings. OCR and business gates were not run in the YOLO recording. Training-monitor metrics on seed 43 are not the published score.
+This is a detector-only score on 12 synthetic drawings: precision 0.8551, recall 0.7613, F1 0.8055, detection-recall gate Fail. OCR and business gates were not run in the YOLO recording. Training-monitor metrics on seed 43 are not the published score. The same figures and limits are listed in the [evidence index](docs/evidence/README.md).
 
 ## 3. Limits
 
