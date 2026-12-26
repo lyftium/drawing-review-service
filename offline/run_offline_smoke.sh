@@ -32,7 +32,8 @@ fi
 
 docker exec -i "${CONTAINER}" sh -c 'cat > /tmp/expected-syn-001.json' < expected-syn-001.json
 docker exec -i "${CONTAINER}" python - < "${SCRIPT_DIR}/offline_client.py"
-docker exec "${CONTAINER}" drawing-review eval --data /app/golden --report /tmp/eval.md
+# /app is read-only (--read-only); keep the lineage records on the /tmp tmpfs.
+docker exec "${CONTAINER}" drawing-review eval --data /app/golden --report /tmp/eval.md --runs-dir /tmp/runs
 docker exec "${CONTAINER}" python -c "
 import socket, sys
 s = socket.socket()
