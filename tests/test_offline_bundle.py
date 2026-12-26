@@ -43,6 +43,10 @@ def test_offline_dockerfile_and_workflow_contract() -> None:
     assert "--no-index" in df
     assert "--require-hashes" in df
     assert "HF_HUB_OFFLINE=1" in df
+    assert "# syntax=" not in df
+    smoke = (ROOT / "offline" / "run_offline_smoke.sh").read_text(encoding="utf-8")
+    assert "docker cp " not in smoke
+    assert "cat > /tmp/expected-syn-001.json" in smoke
 
     wf = yaml.safe_load((ROOT / ".github" / "workflows" / "offline.yml").read_text(encoding="utf-8"))
     assert wf["name"] == "offline-bundle"

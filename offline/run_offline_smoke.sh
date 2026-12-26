@@ -30,7 +30,7 @@ if [ "${ready}" -ne 1 ]; then
   exit 1
 fi
 
-docker cp expected-syn-001.json "${CONTAINER}:/tmp/expected-syn-001.json"
+docker exec -i "${CONTAINER}" sh -c 'cat > /tmp/expected-syn-001.json' < expected-syn-001.json
 docker exec -i "${CONTAINER}" python - < "${SCRIPT_DIR}/offline_client.py"
 docker exec "${CONTAINER}" drawing-review eval --data /app/golden --report /tmp/eval.md
 docker exec "${CONTAINER}" python -c "
