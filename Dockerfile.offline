@@ -1,0 +1,33 @@
+ARG BASE=python:3.11.10-slim-bookworm
+FROM ${BASE} AS build
+ENV PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PIP_NO_INDEX=1
+WORKDIR /src
+COPY offline/requirements.hashed.lock ./
+COPY wheelhouse ./wheelhouse
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-index --find-links wheelhouse \
+    --require-hashes --no-deps -r requirements.hashed.lock
+COPY pyproject.toml README.md ./
+COPY src ./src
+COPY wheelhouse/drawing_review-*.whl ./
+RUN /opt/venv/bin/pip install --no-index --no-deps drawing_review-*.whl
+
+FROM ${BASE}
+ARG GIT_SHA=unknown
+LABEL org.opencontainers.image.source="https://github.com/lyftium/drawing-review-service" \
+      org.opencontainers.image.revision="${GIT_SHA}"
+ENV PATH=/opt/venv/bin:$PATH \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DRW_GIT_SHA=${GIT_SHA} \
+    HF_HUB_OFFLINE=1 \
+    DRW_DETECTOR=stub \
+    DRW_OCR=stub \
+    DRW_INTERPRETER=rules
+RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home --shell /usr/sbin/nologin app
+COPY --from=build /opt/venv /opt/venv
+COPY golden /app/golden
+RUN drawing-review golden --dir /app/golden
+WORKDIR /app
+USER 10001:10001
+EXPOSE 8080
+CMD ["uvicorn", "--factory", "drawing_review.api:app_factory", "--host", "127.0.0.1", "--port", "8080", "--no-access-log"]

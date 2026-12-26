@@ -16,3 +16,5 @@ golden/images/
 *.dxf
 *.dwg
 *.CATDrawing
+dist/
+wheelhouse/
