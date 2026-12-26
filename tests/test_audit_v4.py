@@ -1,4 +1,5 @@
-"""Regression tests for v4 audit fixes: stub 422, auth/semaphore, multipage IDs, golden bootstrap."""
+"""Regression tests for v4 audit fixes: stub 422, auth/semaphore, multipage IDs,
+golden bootstrap."""
 
 from __future__ import annotations
 
