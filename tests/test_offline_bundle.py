@@ -48,7 +48,9 @@ def test_offline_dockerfile_and_workflow_contract() -> None:
     assert "docker cp " not in smoke
     assert "cat > /tmp/expected-syn-001.json" in smoke
 
-    wf = yaml.safe_load((ROOT / ".github" / "workflows" / "offline.yml").read_text(encoding="utf-8"))
+    wf = yaml.safe_load(
+        (ROOT / ".github" / "workflows" / "offline.yml").read_text(encoding="utf-8")
+    )
     assert wf["name"] == "offline-bundle"
     steps_text = "\n".join(str(s.get("run", "")) for s in wf["jobs"]["offline"]["steps"])
     assert "docker build --network none" in steps_text
