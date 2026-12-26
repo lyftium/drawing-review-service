@@ -40,11 +40,13 @@ class Settings(BaseModel):
 
     max_tolerance_mm: float = Field(5.0, gt=0)
     low_confidence: float = Field(0.5, ge=0, le=1)
+    max_concurrent_jobs: int = Field(4, gt=0)
+    api_token: str | None = None
 
     stub_noise: StubNoise = Field(default_factory=StubNoise)
 
     def fingerprint(self) -> str:
-        blob = json.dumps(self.model_dump(), sort_keys=True).encode()
+        blob = json.dumps(self.model_dump(exclude={"api_token"}), sort_keys=True).encode()
         return hashlib.sha256(blob).hexdigest()[:12]
 
     @classmethod
