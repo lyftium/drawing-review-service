@@ -7,6 +7,8 @@ documents can be sensitive and logs travel further than the documents do.
 
 from __future__ import annotations
 
+import asyncio
+import hmac
 import logging
 import time
 import uuid
@@ -31,14 +33,18 @@ log = logging.getLogger("drawing_review")
 
 def create_app(settings: Settings | None = None, pipeline: Pipeline | None = None) -> FastAPI:
     state: dict[str, Pipeline] = {}
+    sem_box: dict[str, asyncio.Semaphore] = {}
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         # Load models once at startup; the startup probe waits for this.
-        state["pipeline"] = pipeline or Pipeline(settings or Settings.from_env())
-        BACKEND_READY.set(1 if state["pipeline"].backends.ready() else 0)
+        p = pipeline or Pipeline(settings or Settings.from_env())
+        state["pipeline"] = p
+        sem_box["sem"] = asyncio.Semaphore(p.settings.max_concurrent_jobs)
+        BACKEND_READY.set(1 if p.backends.ready() else 0)
         yield
         state.clear()
+        sem_box.clear()
 
     app = FastAPI(title="drawing-review", version=__version__, lifespan=lifespan)
 
@@ -47,6 +53,16 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
         rid = request.headers.get("x-request-id") or uuid.uuid4().hex[:16]
         request.state.rid = rid
         t0 = time.perf_counter()
+        p = state.get("pipeline")
+        token = p.settings.api_token if p is not None else None
+        path = request.url.path
+        if token and (path.startswith("/v1/") or path == "/metrics"):
+            auth = request.headers.get("authorization", "")
+            expected = f"Bearer {token}"
+            if not hmac.compare_digest(auth, expected):
+                response = error(request, 401, "unauthorized", "Valid Bearer token required.")
+                response.headers["x-request-id"] = rid
+                return response
         response = await call_next(request)
         route = request.scope.get("route")
         REQUEST_LATENCY.labels(
@@ -99,7 +115,9 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
     async def _run(request: Request, file: UploadFile) -> AnalysisResult:
         p = state["pipeline"]
         data = await file.read(int(p.settings.max_upload_mb * 1024 * 1024) + 1)
-        result = await run_in_threadpool(p.analyze_bytes, data)
+        sem = sem_box.setdefault("sem", asyncio.Semaphore(p.settings.max_concurrent_jobs))
+        async with sem:
+            result = await run_in_threadpool(p.analyze_bytes, data)
         log.info(
             "analyzed rid=%s doc=%s bytes=%d regions=%d errors=%d ms=%.1f",
             request.state.rid,

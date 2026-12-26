@@ -16,7 +16,7 @@ import random
 import string
 
 from ..config import StubNoise
-from ..ingest import Document
+from ..ingest import Document, IngestError
 from ..preprocess import Page
 from ..schemas import BBox, OcrSpan, Region, RegionKind
 
@@ -25,6 +25,13 @@ ANNOTATION_KEY = "drw:annotations"
 
 def _annotations(doc: Document, page_index: int) -> list[dict]:
     raw = doc.metadata.get(ANNOTATION_KEY)
+    if raw is None:
+        raise IngestError(
+            "stub_requires_synthetic_png",
+            "The stub detector only supports synthetic PNGs with embedded 'drw:annotations' "
+            "metadata. Configure DRW_DETECTOR=yolo for real PDF/JPEG/PNG drawings.",
+            status=422,
+        )
     if not raw:
         return []
     return [a for a in json.loads(raw) if a.get("page", 0) == page_index]

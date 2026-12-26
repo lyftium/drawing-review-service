@@ -47,9 +47,13 @@ class Pipeline:
             pages = preprocess(doc.pages, self.settings.target_long_side)
 
         regions, spans, interps, crops = [], {}, {}, {}
+        multi_page = len(pages) > 1
         with _stage("detect", timings):
             for page in pages:
-                regions.extend((page, r) for r in b.detector.detect(doc, page))
+                for r in b.detector.detect(doc, page):
+                    if multi_page and not r.id.startswith(f"p{page.index}:"):
+                        r = r.model_copy(update={"id": f"p{page.index}:{r.id}"})
+                    regions.append((page, r))
         with _stage("ocr", timings):
             for page, r in regions:
                 spans[r.id] = b.ocr.read(doc, page, r)
